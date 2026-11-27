@@ -172,16 +172,18 @@ export function DocumentScreen({ viewer, document: doc }: DocumentScreenProps) {
             <Link href="/" className={buttonStyles.ghost} aria-label="Back to documents" title="Back to documents">
               <ArrowLeft className="size-4" />
             </Link>
-            <div className="min-w-0 flex-1">
+            <div className="min-w-0 flex-1 basis-[calc(100%-3.5rem)] sm:basis-0">
               <TitleField documentId={doc.id} title={title} editable={caps.rename && !locked} onRenamed={setTitle} />
               <div className="flex flex-wrap items-center gap-2 px-2 text-xs text-stone-500">
                 <RoleBadge role={doc.role} label={doc.role === "owner" ? "You own this" : undefined} />
                 {doc.role !== "owner" && owner && <span>Owned by {owner.displayName}</span>}
-                <span aria-hidden>·</span>
+                <span aria-hidden className="hidden sm:inline">
+                  ·
+                </span>
                 <SaveIndicator status={status} readOnly={!caps.edit} />
               </div>
             </div>
-            <div className="flex items-center gap-1.5">
+            <div className="ml-auto flex items-center gap-1.5">
               <div className="mr-1 hidden -space-x-2 sm:flex">
                 {others.slice(0, 4).map((m) => (
                   <Avatar key={m.userId} name={`${m.displayName} (${m.role})`} hue={m.avatarHue} size="sm" />
@@ -254,7 +256,7 @@ export function DocumentScreen({ viewer, document: doc }: DocumentScreenProps) {
           )}
 
           {editor && caps.edit && !locked && (
-            <div className="sticky top-[4.75rem] z-[5]">
+            <div className="z-[5] sm:sticky sm:top-[4.75rem]">
               <Toolbar editor={editor} />
             </div>
           )}
