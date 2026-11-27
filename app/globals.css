@@ -1,0 +1,53 @@
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+
+@theme {
+  --font-sans: var(--font-ui), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-doc), ui-serif, Georgia, serif;
+
+  --color-brand-50: oklch(0.97 0.02 178);
+  --color-brand-100: oklch(0.93 0.04 178);
+  --color-brand-200: oklch(0.86 0.07 178);
+  --color-brand-500: oklch(0.6 0.11 180);
+  --color-brand-600: oklch(0.52 0.1 182);
+  --color-brand-700: oklch(0.44 0.085 184);
+  --color-brand-800: oklch(0.37 0.07 186);
+  --color-brand-900: oklch(0.3 0.055 188);
+}
+
+:root {
+  color-scheme: light;
+}
+
+body {
+  @apply bg-stone-100 text-stone-900 antialiased;
+}
+
+/* ---- Editor canvas -------------------------------------------------- */
+
+.folio-page .tiptap {
+  @apply min-h-[60vh] outline-none;
+}
+
+.folio-page .tiptap p.is-editor-empty:first-child::before {
+  content: attr(data-placeholder);
+  @apply pointer-events-none float-left h-0 text-stone-400;
+}
+
+/* Tailwind Typography wraps inline code in backticks by default. */
+.folio-page .prose :where(code)::before,
+.folio-page .prose :where(code)::after {
+  content: none;
+}
+
+.folio-page .prose :where(code) {
+  @apply rounded bg-stone-100 px-1 py-0.5 font-normal;
+}
+
+.folio-page .prose :where(a) {
+  @apply text-brand-700;
+}
+
+dialog::backdrop {
+  background: rgb(28 25 23 / 0.45);
+}
