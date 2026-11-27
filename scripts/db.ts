@@ -1,5 +1,5 @@
 /**
- * Database chores: `tsx scripts/db.ts <migrate|seed|reset>`.
+ * Database chores: `tsx scripts/db.ts <migrate|seed|reset|deploy>`.
  * Loads .env.local / .env if present, so local runs need no extra setup.
  */
 import { existsSync } from "node:fs";
@@ -35,6 +35,17 @@ async function main() {
       await seed(db);
       console.log("✓ demo data present");
       break;
+    case "deploy":
+      // Called by `vercel-build`. Only production builds change the schema;
+      // preview builds share the demo database and must not migrate it.
+      if (process.env.VERCEL_ENV && process.env.VERCEL_ENV !== "production") {
+        console.log(`• ${process.env.VERCEL_ENV} build: skipping migrations and seed`);
+        break;
+      }
+      await migrate(db, { migrationsFolder: path.join(process.cwd(), "drizzle") });
+      await seed(db);
+      console.log("✓ migrations applied, demo data present");
+      break;
     case "reset":
       if (!process.argv.includes("--yes")) {
         console.error("This deletes every user and document. Re-run with --yes to confirm.");
@@ -47,7 +58,7 @@ async function main() {
       console.log("✓ database wiped and re-seeded");
       break;
     default:
-      console.error("Usage: tsx scripts/db.ts <migrate|seed|reset --yes>");
+      console.error("Usage: tsx scripts/db.ts <migrate|seed|deploy|reset --yes>");
       process.exitCode = 1;
   }
 }

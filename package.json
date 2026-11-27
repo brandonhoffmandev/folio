@@ -7,7 +7,7 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "vercel-build": "tsx scripts/db.ts migrate && tsx scripts/db.ts seed && next build",
+    "vercel-build": "tsx scripts/db.ts deploy && next build",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
