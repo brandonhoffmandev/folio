@@ -1,5 +1,5 @@
 import { getSchema, type JSONContent } from "@tiptap/core";
-import { schemaExtensions } from "@/lib/editor/extensions";
+import { isSafeHref, schemaExtensions } from "@/lib/editor/extensions";
 import { AppError } from "@/lib/errors";
 import { BODY_MAX_BYTES } from "@/lib/limits";
 
@@ -27,7 +27,16 @@ export function parseBody(input: unknown): JSONContent {
     if (process.env.NODE_ENV !== "production") console.warn("[folio] rejected body:", (err as Error).message);
     throw new AppError("invalid", "The document content contains something the editor can't display.");
   }
+  if (hasUnsafeLink(input as JSONContent)) {
+    throw new AppError("invalid", "Links can only point to http, https or mailto addresses.");
+  }
   return input as JSONContent;
+}
+
+/** The schema accepts any href string, so link targets are checked separately. */
+function hasUnsafeLink(node: JSONContent): boolean {
+  const badMark = node.marks?.some((m) => m.type === "link" && !isSafeHref(String(m.attrs?.href ?? "")));
+  return Boolean(badMark) || (node.content ?? []).some(hasUnsafeLink);
 }
 
 /**
