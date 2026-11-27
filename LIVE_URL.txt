@@ -1,0 +1,8 @@
+Live app: https://folio-topaz-two.vercel.app
+
+Test accounts (password for all: folio-demo). Clicking an account on the sign-in page fills in the form.
+  priya@folio.test   owns "Folio product brief" (Marcus can edit, Elena can view); can view Marcus's "Sprint 14 retro"
+  marcus@folio.test  can edit Priya's brief; owns "Sprint 14 retro"
+  elena@folio.test   can view Priya's brief; owns "Interview loop notes", which nobody else can open
+
+Source: https://github.com/brandonhoffmandev/folio

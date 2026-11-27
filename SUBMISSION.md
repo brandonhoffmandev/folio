@@ -4,7 +4,7 @@
 
 |                       |                                                                                                        |
 | --------------------- | ------------------------------------------------------------------------------------------------------ |
-| **Live app**          | LIVE_URL_PLACEHOLDER                                                                                   |
+| **Live app**          | https://folio-topaz-two.vercel.app                                                                     |
 | **Source**            | https://github.com/brandonhoffmandev/folio                                                             |
 | **Walkthrough video** | see `VIDEO_URL.txt`                                                                                    |
 | **Test accounts**     | `priya@folio.test`, `marcus@folio.test`, `elena@folio.test`. Password for all three: **`folio-demo`**. |

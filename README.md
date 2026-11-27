@@ -2,7 +2,7 @@
 
 Folio is a small document editor for teams. You can write formatted documents, import Word and Markdown files, share them with someone as an editor or a viewer, and step back through older versions.
 
-**Live app:** LIVE_URL_PLACEHOLDER
+**Live app:** https://folio-topaz-two.vercel.app
 
 ![Editor](docs/screenshots/03-editor.png)
 
