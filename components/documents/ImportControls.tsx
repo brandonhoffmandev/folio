@@ -116,7 +116,11 @@ export function ImportDropzone() {
           ) : (
             <>
               Drop a file here or{" "}
-              <button type="button" onClick={() => input.current?.click()} className="font-medium text-brand-700 underline">
+              <button
+                type="button"
+                onClick={() => input.current?.click()}
+                className="font-medium text-brand-700 underline"
+              >
                 browse
               </button>{" "}
               to turn it into a new document. <span className="text-stone-500">{IMPORT_HINT}.</span>

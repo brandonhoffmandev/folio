@@ -1,12 +1,6 @@
 import type { MemberRole } from "@/lib/db/schema";
 
-export type Capability =
-  | "read"
-  | "edit"
-  | "rename"
-  | "restore"
-  | "manageMembers"
-  | "delete";
+export type Capability = "read" | "edit" | "rename" | "restore" | "manageMembers" | "delete";
 
 /**
  * The whole access policy in one table. Every server-side check goes through

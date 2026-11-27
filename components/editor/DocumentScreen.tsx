@@ -71,7 +71,7 @@ export function DocumentScreen({ viewer, document: doc }: DocumentScreenProps) {
 
   const words = useEditorState({
     editor,
-    selector: ({ editor: e }) => (e ? (e.storage.characterCount?.words?.() as number | undefined) ?? 0 : 0),
+    selector: ({ editor: e }) => (e ? ((e.storage.characterCount?.words?.() as number | undefined) ?? 0) : 0),
   });
 
   // Viewers and people who lost access get a read-only editor.
@@ -199,7 +199,9 @@ export function DocumentScreen({ viewer, document: doc }: DocumentScreenProps) {
                 <Users className="size-4" aria-hidden />
                 Share
               </button>
-              {caps.delete && <DeleteDocumentButton documentId={doc.id} title={title} compact onDeleted={() => router.push("/")} />}
+              {caps.delete && (
+                <DeleteDocumentButton documentId={doc.id} title={title} compact onDeleted={() => router.push("/")} />
+              )}
             </div>
           </div>
         </header>
@@ -236,7 +238,10 @@ export function DocumentScreen({ viewer, document: doc }: DocumentScreenProps) {
             </div>
           )}
           {notices.length > 0 && (
-            <div role="status" className="flex items-start justify-between gap-4 rounded-xl border border-sky-200 bg-sky-50 px-4 py-3 text-sm text-sky-900">
+            <div
+              role="status"
+              className="flex items-start justify-between gap-4 rounded-xl border border-sky-200 bg-sky-50 px-4 py-3 text-sm text-sky-900"
+            >
               <ul className="list-disc space-y-0.5 pl-4">
                 {notices.map((n) => (
                   <li key={n}>{n}</li>

@@ -9,7 +9,12 @@ export const DEMO_PASSWORD = "folio-demo";
 
 export const DEMO_USERS = [
   { id: "7f1c2a4e-8d0b-4c55-9a1e-3b6f0d2c9a01", email: "priya@folio.test", displayName: "Priya Raman", avatarHue: 265 },
-  { id: "7f1c2a4e-8d0b-4c55-9a1e-3b6f0d2c9a02", email: "marcus@folio.test", displayName: "Marcus Chen", avatarHue: 160 },
+  {
+    id: "7f1c2a4e-8d0b-4c55-9a1e-3b6f0d2c9a02",
+    email: "marcus@folio.test",
+    displayName: "Marcus Chen",
+    avatarHue: 160,
+  },
   { id: "7f1c2a4e-8d0b-4c55-9a1e-3b6f0d2c9a03", email: "elena@folio.test", displayName: "Elena Ortiz", avatarHue: 20 },
 ] as const;
 
@@ -22,11 +27,21 @@ const text = (value: string, ...marks: string[]): JSONContent => ({
   ...(marks.length ? { marks: marks.map((type) => ({ type })) } : {}),
 });
 const p = (...content: JSONContent[]): JSONContent => ({ type: "paragraph", content });
-const h = (level: 1 | 2 | 3, value: string): JSONContent => ({ type: "heading", attrs: { level }, content: [text(value)] });
+const h = (level: 1 | 2 | 3, value: string): JSONContent => ({
+  type: "heading",
+  attrs: { level },
+  content: [text(value)],
+});
 const items = (...entries: (string | JSONContent[])[]) =>
   entries.map((entry) => ({ type: "listItem", content: [p(...(typeof entry === "string" ? [text(entry)] : entry))] }));
-const ul = (...entries: (string | JSONContent[])[]): JSONContent => ({ type: "bulletList", content: items(...entries) });
-const ol = (...entries: (string | JSONContent[])[]): JSONContent => ({ type: "orderedList", content: items(...entries) });
+const ul = (...entries: (string | JSONContent[])[]): JSONContent => ({
+  type: "bulletList",
+  content: items(...entries),
+});
+const ol = (...entries: (string | JSONContent[])[]): JSONContent => ({
+  type: "orderedList",
+  content: items(...entries),
+});
 const doc = (...content: JSONContent[]): JSONContent => ({ type: "doc", content });
 
 type SeedDocument = {
@@ -60,10 +75,11 @@ export const DEMO_DOCUMENTS: SeedDocument[] = [
         [text("Nothing is lost: autosave, conflict detection and "), text("version history", "italic"), text(".")],
       ),
       h(2, "Open questions"),
-      ul(
-        "Do we need comments before real-time co-editing?",
-        [text("Should viewers be able to "), text("export", "underline"), text(" documents?")],
-      ),
+      ul("Do we need comments before real-time co-editing?", [
+        text("Should viewers be able to "),
+        text("export", "underline"),
+        text(" documents?"),
+      ]),
       p(text("Marcus can edit this brief. Elena can read it. Try both.", "italic")),
     ),
   },
@@ -119,7 +135,9 @@ export async function seed(db: Database): Promise<void> {
         ...d.members.map((m) => ({ documentId: d.id, userId: m.userId, role: m.role, invitedBy: d.owner })),
       ])
       .onConflictDoNothing();
-    await db.insert(versions).values({ documentId: d.id, revision: 1, title: d.title, body: d.body, authorId: d.owner });
+    await db
+      .insert(versions)
+      .values({ documentId: d.id, revision: 1, title: d.title, body: d.body, authorId: d.owner });
   }
 }
 

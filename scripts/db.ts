@@ -16,7 +16,7 @@ for (const file of [".env.local", ".env"]) {
 
 const command = process.argv[2];
 // Migrations need a direct connection; Neon's pooler doesn't handle DDL well.
-const url = process.env.DATABASE_URL_UNPOOLED ?? process.env.DATABASE_URL;
+const url = process.env.DATABASE_URL_UNPOOLED || process.env.DATABASE_URL;
 if (!url) {
   console.error("DATABASE_URL is not set. See .env.example.");
   process.exit(1);

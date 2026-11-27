@@ -11,7 +11,12 @@ export async function GET(_request: Request, { params }: { params: Promise<{ id:
 
   try {
     const doc = await latestBody(viewer.id, id);
-    const fileName = doc.title.replace(/[^\w\s.-]+/g, "").trim().replace(/\s+/g, "-").slice(0, 80) || "document";
+    const fileName =
+      doc.title
+        .replace(/[^\w\s.-]+/g, "")
+        .trim()
+        .replace(/\s+/g, "-")
+        .slice(0, 80) || "document";
     return new Response(toMarkdown(doc.body), {
       headers: {
         "Content-Type": "text/markdown; charset=utf-8",

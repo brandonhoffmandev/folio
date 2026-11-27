@@ -16,10 +16,7 @@ export const titleSchema = z
   .string()
   .transform((s) => s.replace(/\s+/g, " ").trim())
   .pipe(
-    z
-      .string()
-      .min(1, "Give the document a title.")
-      .max(TITLE_MAX, `Titles can be at most ${TITLE_MAX} characters.`),
+    z.string().min(1, "Give the document a title.").max(TITLE_MAX, `Titles can be at most ${TITLE_MAX} characters.`),
   );
 
 export const idSchema = z.uuid();

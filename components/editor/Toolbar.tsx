@@ -49,7 +49,10 @@ export function Toolbar({ editor }: { editor: Editor }) {
 
   function setBlock(style: BlockStyle) {
     if (style === "paragraph") chain().setParagraph().run();
-    else chain().setHeading({ level: Number(style.slice(1)) as 1 | 2 | 3 }).run();
+    else
+      chain()
+        .setHeading({ level: Number(style.slice(1)) as 1 | 2 | 3 })
+        .run();
   }
 
   return (
@@ -59,7 +62,12 @@ export function Toolbar({ editor }: { editor: Editor }) {
       className="flex flex-wrap items-center gap-0.5 rounded-xl border border-stone-200 bg-white px-2 py-1.5 shadow-sm"
     >
       <Tool icon={Undo2} label={`Undo (${mod}Z)`} onClick={() => chain().undo().run()} disabled={!state.canUndo} />
-      <Tool icon={Redo2} label={`Redo (${mod}Shift+Z)`} onClick={() => chain().redo().run()} disabled={!state.canRedo} />
+      <Tool
+        icon={Redo2}
+        label={`Redo (${mod}Shift+Z)`}
+        onClick={() => chain().redo().run()}
+        disabled={!state.canRedo}
+      />
       <Divider />
       <label className="sr-only" htmlFor="block-style">
         Text style
@@ -77,16 +85,31 @@ export function Toolbar({ editor }: { editor: Editor }) {
       </select>
       <Divider />
       <Tool icon={Bold} label={`Bold (${mod}B)`} active={state.bold} onClick={() => chain().toggleBold().run()} />
-      <Tool icon={Italic} label={`Italic (${mod}I)`} active={state.italic} onClick={() => chain().toggleItalic().run()} />
+      <Tool
+        icon={Italic}
+        label={`Italic (${mod}I)`}
+        active={state.italic}
+        onClick={() => chain().toggleItalic().run()}
+      />
       <Tool
         icon={Underline}
         label={`Underline (${mod}U)`}
         active={state.underline}
         onClick={() => chain().toggleUnderline().run()}
       />
-      <Tool icon={Strikethrough} label="Strikethrough" active={state.strike} onClick={() => chain().toggleStrike().run()} />
+      <Tool
+        icon={Strikethrough}
+        label="Strikethrough"
+        active={state.strike}
+        onClick={() => chain().toggleStrike().run()}
+      />
       <Divider />
-      <Tool icon={List} label="Bulleted list" active={state.bulletList} onClick={() => chain().toggleBulletList().run()} />
+      <Tool
+        icon={List}
+        label="Bulleted list"
+        active={state.bulletList}
+        onClick={() => chain().toggleBulletList().run()}
+      />
       <Tool
         icon={ListOrdered}
         label="Numbered list"
@@ -95,7 +118,12 @@ export function Toolbar({ editor }: { editor: Editor }) {
       />
       <Tool icon={Quote} label="Quote" active={state.blockquote} onClick={() => chain().toggleBlockquote().run()} />
       <Divider />
-      <Tool icon={AlignLeft} label="Align left" active={state.align === "left"} onClick={() => chain().setTextAlign("left").run()} />
+      <Tool
+        icon={AlignLeft}
+        label="Align left"
+        active={state.align === "left"}
+        onClick={() => chain().setTextAlign("left").run()}
+      />
       <Tool
         icon={AlignCenter}
         label="Align center"

@@ -251,7 +251,11 @@ async function recordVersion(
 }
 
 /** Renames don't touch the revision, so renaming mid-edit can't conflict with your own autosave. */
-export async function renameDocument(userId: string, documentId: string, rawTitle: unknown): Promise<{ title: string }> {
+export async function renameDocument(
+  userId: string,
+  documentId: string,
+  rawTitle: unknown,
+): Promise<{ title: string }> {
   const title = parseInput(titleSchema, rawTitle);
   const db = getDb();
   await authorize(db, userId, documentId, "rename", "rename this document");

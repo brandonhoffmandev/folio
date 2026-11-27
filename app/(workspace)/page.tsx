@@ -40,7 +40,12 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
       {view === "all" ? (
         <>
           <DocumentSection title="Owned by me" testId="owned-section" items={owned} empty={HEADINGS.owned.empty} />
-          <DocumentSection title="Shared with me" testId="shared-section" items={shared} empty={HEADINGS.shared.empty} />
+          <DocumentSection
+            title="Shared with me"
+            testId="shared-section"
+            items={shared}
+            empty={HEADINGS.shared.empty}
+          />
         </>
       ) : (
         <DocumentSection
@@ -92,13 +97,21 @@ function DocumentSection({
             </thead>
             <tbody className="divide-y divide-stone-100">
               {items.map((doc) => (
-                <tr key={doc.id} className="group flex flex-wrap items-center gap-x-3 px-4 py-3 hover:bg-stone-50 sm:table-row sm:p-0">
+                <tr
+                  key={doc.id}
+                  className="group flex flex-wrap items-center gap-x-3 px-4 py-3 hover:bg-stone-50 sm:table-row sm:p-0"
+                >
                   <td className="w-full truncate sm:w-auto sm:px-4 sm:py-3">
-                    <Link href={`/d/${doc.id}`} className="font-medium text-stone-900 hover:text-brand-700 hover:underline">
+                    <Link
+                      href={`/d/${doc.id}`}
+                      className="font-medium text-stone-900 hover:text-brand-700 hover:underline"
+                    >
                       {doc.title}
                     </Link>
                   </td>
-                  <td className="truncate text-stone-600 sm:px-4 sm:py-3">{doc.role === "owner" ? "You" : doc.ownerName}</td>
+                  <td className="truncate text-stone-600 sm:px-4 sm:py-3">
+                    {doc.role === "owner" ? "You" : doc.ownerName}
+                  </td>
                   <td className="sm:px-4 sm:py-3">
                     <RoleBadge role={doc.role} />
                   </td>

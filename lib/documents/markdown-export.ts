@@ -6,7 +6,11 @@ import type { JSONContent } from "@tiptap/core";
  * as inline <u>, which CommonMark renderers accept. Alignment is dropped.
  */
 export function toMarkdown(doc: JSONContent): string {
-  return blocks(doc.content ?? [], "").replace(/\n{3,}/g, "\n\n").trim() + "\n";
+  return (
+    blocks(doc.content ?? [], "")
+      .replace(/\n{3,}/g, "\n\n")
+      .trim() + "\n"
+  );
 }
 
 function blocks(nodes: JSONContent[], indent: string): string {

@@ -1,11 +1,5 @@
 export type ErrorCode =
-  | "unauthenticated"
-  | "unavailable"
-  | "forbidden"
-  | "invalid"
-  | "conflict"
-  | "too_large"
-  | "unsupported";
+  "unauthenticated" | "unavailable" | "forbidden" | "invalid" | "conflict" | "too_large" | "unsupported";
 
 /**
  * An error that is safe to show to the user. Anything else that escapes a
@@ -47,5 +41,7 @@ export async function toResult<T>(work: () => Promise<T>): Promise<Result<T>> {
 
 function isNextControlFlow(err: unknown): boolean {
   const digest = (err as { digest?: unknown } | null)?.digest;
-  return typeof digest === "string" && (digest.startsWith("NEXT_REDIRECT") || digest.startsWith("NEXT_HTTP_ERROR_FALLBACK"));
+  return (
+    typeof digest === "string" && (digest.startsWith("NEXT_REDIRECT") || digest.startsWith("NEXT_HTTP_ERROR_FALLBACK"))
+  );
 }

@@ -36,7 +36,10 @@ export async function startSession(userId: string): Promise<void> {
 export async function endSession(): Promise<void> {
   const jar = await cookies();
   const token = jar.get(SESSION_COOKIE)?.value;
-  if (token) await getDb().delete(sessions).where(eq(sessions.tokenHash, hashToken(token)));
+  if (token)
+    await getDb()
+      .delete(sessions)
+      .where(eq(sessions.tokenHash, hashToken(token)));
   jar.delete(SESSION_COOKIE);
 }
 

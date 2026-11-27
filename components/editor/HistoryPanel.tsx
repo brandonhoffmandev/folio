@@ -51,10 +51,7 @@ export function HistoryPanel({
     };
   }, [documentId, refreshKey]);
 
-  const previewHtml = useMemo(
-    () => (selected ? generateHTML(selected.body, schemaExtensions()) : ""),
-    [selected],
-  );
+  const previewHtml = useMemo(() => (selected ? generateHTML(selected.body, schemaExtensions()) : ""), [selected]);
 
   function preview(id: string) {
     setError(null);
@@ -113,7 +110,9 @@ export function HistoryPanel({
                 <RotateCcw className="size-4" aria-hidden />
                 {pending ? "Restoring…" : "Restore this version"}
               </button>
-              <p className="mt-2 text-xs text-stone-500">The current text stays in the history, so this can be undone.</p>
+              <p className="mt-2 text-xs text-stone-500">
+                The current text stays in the history, so this can be undone.
+              </p>
             </div>
           )}
         </div>
@@ -131,7 +130,9 @@ export function HistoryPanel({
                 <span className="flex items-center gap-2 text-sm font-medium">
                   {relativeTime(new Date(v.savedAt))}
                   {index === 0 && (
-                    <span className="rounded-full bg-brand-100 px-2 py-0.5 text-[11px] font-medium text-brand-800">Current</span>
+                    <span className="rounded-full bg-brand-100 px-2 py-0.5 text-[11px] font-medium text-brand-800">
+                      Current
+                    </span>
                   )}
                 </span>
                 <span className="block text-xs text-stone-500">

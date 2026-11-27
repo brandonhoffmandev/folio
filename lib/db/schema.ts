@@ -78,7 +78,9 @@ export const memberships = pgTable(
   (t) => [
     primaryKey({ columns: [t.documentId, t.userId] }),
     index("memberships_user_idx").on(t.userId),
-    uniqueIndex("memberships_one_owner_idx").on(t.documentId).where(sql`${t.role} = 'owner'`),
+    uniqueIndex("memberships_one_owner_idx")
+      .on(t.documentId)
+      .where(sql`${t.role} = 'owner'`),
   ],
 );
 

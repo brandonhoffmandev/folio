@@ -66,7 +66,9 @@ export function ShareDialog({
       onMembersChange(result.data);
       const added = result.data.find((m) => m.email === email.trim().toLowerCase());
       setEmail("");
-      return added ? `${added.displayName} ${role === "editor" ? "can now edit" : "can now view"} this document.` : null;
+      return added
+        ? `${added.displayName} ${role === "editor" ? "can now edit" : "can now view"} this document.`
+        : null;
     });
   }
 
@@ -89,7 +91,9 @@ export function ShareDialog({
             Share “{documentTitle}”
           </h2>
           <p className="text-sm text-stone-600">
-            {canManage ? "People you add can open it from their Shared with me list." : `Only ${owner?.displayName ?? "the owner"} can change who has access.`}
+            {canManage
+              ? "People you add can open it from their Shared with me list."
+              : `Only ${owner?.displayName ?? "the owner"} can change who has access.`}
           </p>
         </div>
         <button type="button" onClick={onClose} className={buttonStyles.ghost} aria-label="Close">

@@ -40,7 +40,11 @@ export async function importFile(name: string, bytes: Uint8Array): Promise<Impor
 
   const notices: string[] = [];
   const html =
-    format === "docx" ? await docxToHtml(bytes, notices) : format === "markdown" ? markdown.render(readText(bytes)) : textToHtml(readText(bytes));
+    format === "docx"
+      ? await docxToHtml(bytes, notices)
+      : format === "markdown"
+        ? markdown.render(readText(bytes))
+        : textToHtml(readText(bytes));
 
   const json = generateJSON(html, schemaExtensions()) as JSONContent;
   if (!hasText(json)) throw new AppError("invalid", "We couldn't find any text in that file.");
@@ -75,7 +79,9 @@ async function docxToHtml(bytes: Uint8Array, notices: string[]): Promise<string>
       },
     );
     if (skippedImages > 0) {
-      notices.push(`${skippedImages} image${skippedImages === 1 ? " was" : "s were"} left out. Folio documents are text only.`);
+      notices.push(
+        `${skippedImages} image${skippedImages === 1 ? " was" : "s were"} left out. Folio documents are text only.`,
+      );
     }
     if (value.includes("<table")) notices.push("Tables were converted to plain paragraphs.");
     return value;
@@ -114,11 +120,20 @@ function pickTitle(body: JSONContent, fileName: string): string {
     const heading = bodyText(first).trim();
     if (heading) return heading.slice(0, TITLE_MAX);
   }
-  const base = fileName.replace(/^.*[\\/]/, "").replace(/\.[^.]*$/, "").replace(/[-_]+/g, " ").trim();
+  const base = fileName
+    .replace(/^.*[\\/]/, "")
+    .replace(/\.[^.]*$/, "")
+    .replace(/[-_]+/g, " ")
+    .trim();
   return (base || "Imported document").slice(0, TITLE_MAX);
 }
 
 function extension(name: string): string {
   const dot = name.lastIndexOf(".");
-  return dot === -1 ? "" : name.slice(dot + 1).trim().toLowerCase();
+  return dot === -1
+    ? ""
+    : name
+        .slice(dot + 1)
+        .trim()
+        .toLowerCase();
 }
